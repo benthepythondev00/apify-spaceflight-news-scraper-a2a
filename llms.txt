@@ -1,0 +1,52 @@
+# Spaceflight News Scraper A2A Agent
+
+> A2A v1.0 Agent Card and JSON-RPC 2.0 server for the Spaceflight News Scraper - Articles and Launch Data Apify Actor, returning normalized spaceflight article rows and a deterministic article summary.
+
+## What it is
+
+Spaceflight News Scraper A2A is a self-hostable A2A v1.0 agent that wraps the public Apify Actor at https://apify.com/benthepythondev/spaceflight-news-scraper. Agents discover it at `/.well-known/agent-card.json`, read the two skills, and call `POST /a2a` with JSON-RPC 2.0.
+
+## Skills
+
+- `spaceflight.articles`: fetch current spaceflight articles from https://api.spaceflightnewsapi.net/v4/articles/ through the Apify Actor. Input is query (optional title or summary keywords, sent to the source search parameter, up to 200 characters, default "") and maxResults (1 to 1000, default 3; the source returns at most 500 articles per request). Returns normalized rows with article_id, title, authors, article_url, image_url, news_site, summary, published_at, updated_at, featured, launches, events, source and scraped_at.
+- `spaceflight.articles_summary`: run the same request and compute result count, news site distribution with counts and shares, author mentions and unique authors, featured article counts, published and updated date coverage, launch and event entry counts, missing value counts, a first-row digest and a note from the returned rows only.
+
+## Endpoints (after self-hosting)
+
+- Agent Card: `/.well-known/agent-card.json` (A2A v1.0 AgentCard, JSONRPC interface at `/a2a`)
+- Catalog: `/.well-known/agents.json` (array of agents with capability JSON Schemas)
+- RPC: `POST /a2a` with methods `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`
+- Health: `GET /health`
+
+## Setup
+
+Requirements: Python 3.9 or newer, no third-party packages.
+
+```bash
+git clone https://github.com/benthepythondev00/apify-spaceflight-news-scraper-a2a.git
+cd apify-spaceflight-news-scraper-a2a
+python3 -m unittest discover -s tests -v
+export APIFY_TOKEN=<your Apify API token>
+export A2A_PUBLIC_URL=https://your-agent-host.example
+python3 server.py --host 127.0.0.1 --port 8787
+```
+
+## Key facts
+
+- Protocol: A2A 1.0, JSON-RPC 2.0 binding.
+- Capabilities: streaming false, pushNotifications false, extendedAgentCard false.
+- Task state is in memory for the last 500 tasks and is not persisted across restarts.
+- Every successful request runs the paid Apify Actor on the server's account. Set `A2A_BEARER_TOKEN` when exposed publicly.
+- The Actor source is the public Spaceflight News API at https://api.spaceflightnewsapi.net/v4/articles/; empty launch and event lists are returned as null.
+- Product page and live pricing: https://apify.com/benthepythondev/spaceflight-news-scraper
+- Source: https://github.com/benthepythondev00/apify-spaceflight-news-scraper-a2a
+
+## Example task
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"msg-1","role":"ROLE_USER","parts":[{"data":{"query":"Artemis","maxResults":5}}]}}}
+```
+
+## Independent project
+
+This is an independent wrapper around the public Apify Actor. It is not endorsed by Apify or the Spaceflight News API operators.

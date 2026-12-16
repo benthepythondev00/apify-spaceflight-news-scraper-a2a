@@ -1,0 +1,87 @@
+{
+  "name": "Spaceflight News Scraper - Articles and Launch Data",
+  "description": "Collect current spaceflight articles with titles, authors, publishers, summaries, images, dates, launches, events and canonical links.",
+  "supportedInterfaces": [
+    {
+      "url": "https://apify-spaceflight-news-scraper-a2a.example.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "version": "1.0.1",
+  "documentationUrl": "https://apify.com/benthepythondev/spaceflight-news-scraper",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "spaceflight.articles",
+      "name": "Fetch spaceflight news articles",
+      "description": "Fetch current spaceflight articles through the Spaceflight News Scraper Apify Actor and return one normalized record per article: article_id, title, authors, article_url, image_url, news_site, summary, published_at, updated_at, featured, launches, events, source and scraped_at. Maps to the Apify Actor input schema: query (optional keywords, sent to the Spaceflight News API search parameter) and maxResults (1 to 1000, default 3; the source returns at most 500 articles per request). Empty launch and event lists are returned as null. No login or API key.",
+      "tags": [
+        "spaceflight",
+        "space-news",
+        "aerospace",
+        "articles",
+        "launches",
+        "nasa",
+        "apify"
+      ],
+      "examples": [
+        "Get the latest spaceflight news articles",
+        "Show 10 spaceflight articles about Artemis",
+        "{\"query\": \"Artemis\", \"maxResults\": 10}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "spaceflight.articles_summary",
+      "name": "Summarize spaceflight news results",
+      "description": "Run the same Spaceflight News Scraper request and return deterministic findings computed only from the returned rows: result count, news site distribution with counts and shares, author mentions and unique authors, featured article counts, published and updated date coverage, launch and event entry counts, missing value counts for the core output fields and a first-row digest. No figure is estimated or invented.",
+      "tags": [
+        "spaceflight-news-summary",
+        "news-sites",
+        "authors",
+        "launch-coverage",
+        "space-data",
+        "apify"
+      ],
+      "examples": [
+        "Summarize the latest spaceflight articles",
+        "Breakdown of news sites and launches for maxResults 50",
+        "How many featured spaceflight articles are in the latest 100?",
+        "{\"skill\": \"spaceflight.articles_summary\", \"query\": \"Artemis\", \"maxResults\": 50}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    }
+  ],
+  "iconUrl": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-1IajzqpRQWsdNzznM-zQZxWGhtfP-spaceflight-news-scraper.png"
+}

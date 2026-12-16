@@ -1,0 +1,47 @@
+{
+  "actor": "benthepythondev/spaceflight-news-scraper",
+  "actor_id": "1IajzqpRQWsdNzznM",
+  "name": "spaceflight-news-scraper",
+  "title": "Spaceflight News Scraper - Articles and Launch Data",
+  "username": "benthepythondev",
+  "description": "Collect current spaceflight articles with titles, authors, publishers, summaries, images, dates, launches, events and canonical links.",
+  "categories": [
+    "SOCIAL_MEDIA",
+    "BUSINESS",
+    "AUTOMATION"
+  ],
+  "picture_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-1IajzqpRQWsdNzznM-zQZxWGhtfP-spaceflight-news-scraper.png",
+  "store_url": "https://apify.com/benthepythondev/spaceflight-news-scraper",
+  "version": "1.0.1",
+  "pricing": {
+    "model": "PAY_PER_EVENT",
+    "events": [
+      {
+        "key": "apify-actor-start",
+        "title": "Actor Start",
+        "description": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+        "price_usd_free": 5e-05,
+        "primary": false,
+        "one_time": true
+      },
+      {
+        "key": "apify-default-dataset-item",
+        "title": "result",
+        "description": "Charged for each normalized Spaceflight News API record saved to the default dataset.",
+        "price_usd_free": 0.002,
+        "primary": true,
+        "one_time": false
+      }
+    ]
+  },
+  "example_input": {
+    "query": "",
+    "maxResults": 3
+  },
+  "stats": {
+    "total_runs": 123,
+    "total_users": 2,
+    "users_30d": 1
+  },
+  "generated_at": "2026-12-16T19:28:43Z"
+}
